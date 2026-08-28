@@ -4239,15 +4239,14 @@
 /* quiet dark field — [solution.css:1585] corner tint over site black */
 .sh-quiet::after {
   background:
-    radial-gradient(56% 70% at 88% -14%, color-mix(in oklab, #0054FF 16%, transparent), transparent 66%),
+    radial-gradient(56% 62% at 88% 0%, color-mix(in oklab, #0054FF 14%, transparent), transparent 66%),
+    radial-gradient(50% 62% at 2% 106%, color-mix(in oklab, #0054FF 8%, transparent), transparent 66%),
     #050505;
   border: 1px solid rgba(255,255,255,0.14);
 }
 /* light wash — [solution.css:1000-1001] verbatim */
 .sh-light::after {
-  background:
-    radial-gradient(58% 44% at 50% 116%, color-mix(in oklab, #0054FF 24%, transparent), transparent 64%),
-    linear-gradient(180deg, #FFFFFF 6%, #E5F0FF 100%);
+  background: linear-gradient(180deg, #FFFFFF 40%, color-mix(in oklab, #E5F0FF 55%, #FFFFFF) 100%);
   border: 1px solid #EBECEF;
 }
 /* chrome + content sit above the sheet */
@@ -4323,11 +4322,13 @@
 .export-static .clab-label { opacity: 1 !important; animation: none !important; }
 
 /* ================= DIVIDERS ================= */
-.di-label { display: block; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.5); margin-bottom: 28px; opacity: 0; animation: fadeUp 800ms var(--ease-out) 150ms forwards; } /* [X] .x3-label */
+.di-label { display: block; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: #FFFFFF; margin-bottom: 28px; opacity: 0; animation: fadeUp 800ms var(--ease-out) 150ms forwards; } /* mini-title white — her 2026-08-28 pass */
 .div-band .divider-inner { width: 100%; }
 .di-band-frame { width: 100%; border-top: 1px solid rgba(255,255,255,0.10); border-bottom: 1px solid rgba(255,255,255,0.10); padding: 36px 0; } /* [U] list hairlines */
 .di-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
-.di-title { font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; color: #FFFFFF; max-width: 26ch; text-wrap: balance; padding-bottom: 0.12em; opacity: 0; animation: fadeUp 800ms var(--ease-out) 350ms forwards; } /* [B] .page-heading scale, flat white */
+.di-title { font-size: 56px; line-height: 1.05; letter-spacing: -0.02em;
+  background: linear-gradient(115deg, #FFFFFF 0%, #FFFFFF 55%, #0054FF 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; max-width: 26ch; text-wrap: balance; padding-bottom: 0.12em; opacity: 0; animation: fadeUp 800ms var(--ease-out) 350ms forwards; } /* [B] .page-heading scale, flat white */
 .di-num { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.40); padding-top: 10px; opacity: 0; animation: fadeUp 800ms var(--ease-out) 500ms forwards; } /* [U] __index */
 .div-field .divider-title { background: none; -webkit-text-fill-color: #FFFFFF; color: #FFFFFF; } /* flat white over the aurora field — the glow carries the blue */
 .export-static .di-label, .export-static .di-title, .export-static .di-num { opacity: 1 !important; animation: none !important; }
@@ -4345,13 +4346,20 @@
 .slide.slide-wr.active .wr-content { animation: fadeUp 800ms var(--ease-out) 420ms forwards; }
 .export-static .slide-wr .eyebrow, .export-static .wr-title, .export-static .wr-content { opacity: 1 !important; animation: none !important; }
 
+/* white mini-titles + gradient leads — her 2026-08-28 pass */
+.slide-ledger .eyebrow, .slide-questions .eyebrow, .slide-glass .eyebrow,
+.slide-mediapanel .eyebrow, .slide-fullframe .eyebrow, .slide-phframe .eyebrow { color: #FFFFFF; }
+
 /* ================= TEXT ================= */
 /* Numbered ledger — [U] use-cases list */
 .lg-rows { width: 100%; border-top: 1px solid rgba(255,255,255,0.10); }
-.lg-row { display: grid; grid-template-columns: 240px 1fr 60px; gap: 40px; align-items: start; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.10); }
-.lg-name { font-family: 'Rethink Sans', sans-serif; font-size: 24px; font-weight: 500; line-height: 1.25; color: #FFFFFF; } /* [U] __label */
-.lg-body { font-family: 'Rethink Sans', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; color: #C6C8D2; max-width: 52ch; } /* [T] --color-grey-on-black = grey-200 */
-.lg-tags { margin-top: 6px; font-family: 'Rethink Sans', sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; color: rgba(255,255,255,0.45); } /* [U] panel sub-list, quiet */
+.lg-row { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.10); }
+.lg-name { font-family: 'Rethink Sans', sans-serif; font-size: 24px; font-weight: 500; line-height: 1.25; width: fit-content;
+  background: linear-gradient(115deg, #FFFFFF 0%, #FFFFFF 45%, #CCE1FF 85%, #0054FF 140%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  padding-bottom: 0.12em; margin-bottom: -0.12em; } /* gradient lead, descender-safe */
+.lg-body { font-family: 'Rethink Sans', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; color: #FFFFFF; max-width: 52ch; } /* white — her 2026-08-28 pass */
+.lg-tags { margin-top: 6px; font-family: 'Rethink Sans', sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; color: rgba(255,255,255,0.7); }
 .lg-num { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.40); text-align: right; padding-top: 6px; } /* [U] __index */
 
 /* Statement fill — [X] .x3-statement: words fill grey-400 → ink on entry */
@@ -4374,30 +4382,76 @@
 .qz-heads span { font-family: 'Rethink Sans', sans-serif; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.65); } /* [X] __colhead-label */
 .qz-rows { width: 100%; border-top: 1px solid rgba(255,255,255,0.10); }
 .qz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.10); }
-.qz-q { font-family: 'Rethink Sans', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2; color: #FFFFFF; }
+.qz-q { font-family: 'Rethink Sans', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2; width: fit-content;
+  background: linear-gradient(115deg, #FFFFFF 0%, #FFFFFF 45%, #CCE1FF 85%, #0054FF 140%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .qz-name { font-family: 'Rethink Sans', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #FFFFFF; margin-bottom: 8px; }
-.qz-body { font-family: 'Rethink Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.5; color: #C6C8D2; max-width: 56ch; }
+.qz-body { font-family: 'Rethink Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.5; color: #FFFFFF; max-width: 56ch; }
 
 /* ================= STATS — [X] .x3-statbar ================= */
 .sb-row { display: grid; grid-template-columns: 1.15fr repeat(4, 1fr); gap: 0 32px; align-items: start; width: 100%; margin-top: 24px; }
-.sb-lead-num { font-family: 'Rethink Sans', sans-serif; font-size: 72px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: #050505; } /* [X] __num */
+.sb-lead-num { font-family: 'Rethink Sans', sans-serif; font-size: 96px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: #050505; } /* her pick 2026-08-28: 96px lead */
+.sb-row { margin-top: 40px; }
+.sb-cats { margin-top: 72px; padding-top: 24px; border-top: 1px solid #EBECEF; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: #6E758C; width: 100%; } /* categories line — template placeholder slot */
 .sb-item { border-left: 1px solid #EBECEF; padding-left: 32px; } /* [X] __item hairline */
 .sb-fig { font-family: 'Rethink Sans', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: #050505; white-space: nowrap; } /* [X] __fig */
 .sb-cap { margin-top: 8px; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; color: #4A5065; } /* [X] __cap */
+/* Impact band — the /agentic hero challenge module (handed 2026-08-28):
+   copy block + 4-cell stat band, one cell tone-highlighted. Tone is a verdict:
+   red = the challenge (negative), blue = the solution (positive). Canon ramp
+   only — #E71111 / #FF5A5F red, #0054FF blue. Atmosphere lives in the sheet
+   ::after (two corner radials + tone-warmed base), backdrop-safe by construction. */
+.sh-quiet.imp-neg::after {
+  background:
+    radial-gradient(56% 70% at 88% -14%, color-mix(in oklab, #E71111 26%, transparent), transparent 66%),
+    radial-gradient(50% 62% at 2% 106%, color-mix(in oklab, #E71111 16%, transparent), transparent 66%),
+    color-mix(in oklab, #050505 94%, #E71111);
+}
+.sh-quiet.imp-pos::after {
+  background:
+    radial-gradient(56% 70% at 88% -14%, color-mix(in oklab, #0054FF 26%, transparent), transparent 66%),
+    radial-gradient(50% 62% at 2% 106%, color-mix(in oklab, #0054FF 16%, transparent), transparent 66%),
+    color-mix(in oklab, #050505 94%, #0054FF);
+}
+.imp-neg .eyebrow { color: #FF5A5F; } /* red-500 — nearest canon stop to the probed site label; red-200 washes out on dark */
+.ib-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; width: 100%; }
+.ib-copy p { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.55; color: #C6C8D2; max-width: 58ch; margin: 0; } /* [T] grey-on-black */
+.ib-band { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin-top: 36px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); overflow: hidden; }
+.ib-cell { padding: 20px 24px; }
+.ib-cell + .ib-cell { border-left: 1px solid rgba(255,255,255,0.12); }
+.ib-fig { font-family: 'Rethink Sans', sans-serif; font-size: 44px; font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; color: #FFFFFF; padding-bottom: 0.06em; }
+.ib-cap { margin-top: 8px; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; color: #C6C8D2; }
+.ib-src { margin-top: 14px; font-family: 'Rethink Sans', sans-serif; font-size: 12px; font-weight: 400; line-height: 1.4; color: rgba(255,255,255,0.40); }
+.ib-cell { position: relative; }
+.ib-cell > * { position: relative; z-index: 1; }
+.ib-cell::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+.imp-neg .ib-cell::after { background:
+    radial-gradient(95% 85% at 0% 0%, rgba(231,17,17,0.42), transparent 72%),
+    radial-gradient(85% 55% at 55% 112%, rgba(231,17,17,0.30), transparent 72%); }
+.imp-pos .ib-cell::after { background:
+    radial-gradient(95% 85% at 0% 0%, rgba(0,84,255,0.42), transparent 72%),
+    radial-gradient(85% 55% at 55% 112%, rgba(0,84,255,0.30), transparent 72%); }
+.ib-cell:hover::after { opacity: 1; } /* glow on hover ONLY — her 2026-08-28 call */
+.export-static .ib-cell::after { transition: none !important; opacity: 0 !important; }
+
+.fb-light { background: #FFFFFF; }
+.fb-light .deck-footer, .fb-light .slide-progress { z-index: 2; }
 
 /* ================= CARDS ================= */
 /* Glass cards — [H] __card: white 0.06 fill, 0.15 border, blur, radius 12 */
 .gl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
 .gl-card { border-radius: 16px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); padding: 24px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.gl-chip { display: inline-flex; align-items: center; border-radius: 100px; border: 1px solid rgba(204,225,255,0.30); background: rgba(204,225,255,0.15); padding: 2px 10px; font-family: 'Rethink Sans', sans-serif; font-size: 12px; font-weight: 500; color: #CCE1FF; } /* [H] __card-eyebrow pill */
+.gl-chip { display: inline-flex; align-items: center; border-radius: 100px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); padding: 2px 10px; font-family: 'Rethink Sans', sans-serif; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85); } /* her pick 2026-08-28: corners field + glass chip, white label */
 .gl-title { margin-top: 12px; font-family: 'Rethink Sans', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.25; color: #FFFFFF; } /* [H] __card-title */
-.gl-body { margin-top: 6px; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.6; color: #C6C8D2; } /* [H] __card-body */
+.gl-body { margin-top: 6px; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.6; color: #FFFFFF; } /* all text white — her 2026-08-28 pass */
 
 /* Benefits cards — [N]: light card, border grey-100, blue-100 icon tile r12 */
 .bn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
 .bn-card { border-radius: 16px; border: 1px solid #EBECEF; background: #FFFFFF; padding: 24px; }
-.bn-icon { display: flex; height: 48px; width: 48px; align-items: center; justify-content: center; border-radius: 12px; background: #E5F0FF; color: #0054FF; } /* [N] __icon — filled blue-100 tile */
-.bn-icon svg { width: 20px; height: 20px; } /* bank icons are 20-grid — render at 20px */
+.bn-icon { display: flex; height: 48px; width: 48px; align-items: center; justify-content: center; border-radius: 12px; background: transparent; border: 1px solid #C6C8D2; color: #0054FF; } /* canonical icon square — geometry locked, transparent fill */
+.bn-icon svg { width: 24px; height: 24px; } /* bank icons are 20-grid — render at 20px */
 .bn-title { margin-top: 24px; font-family: 'Rethink Sans', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #050505; }
 .bn-body { margin-top: 12px; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.6; color: #4A5065; }
 .bn-tags { margin-top: 12px; font-family: 'Rethink Sans', sans-serif; font-size: 12.5px; font-weight: 400; line-height: 1.6; color: #6E758C; }
@@ -4415,7 +4469,7 @@
 
 /* ================= PRODUCTS ================= */
 /* Showcase media cards — [P]: light card r16, media 21/9 on grey-100, dot bullets */
-.pw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; max-width: 860px; }
+.pw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
 .slide-prodshow .wr-title { margin-bottom: 40px; } /* image-frame rhythm exception */
 .pw-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; border: 1px solid #EBECEF; background: #FFFFFF; }
 .pw-media { position: relative; aspect-ratio: 21 / 9; background: #EBECEF; display: flex; align-items: center; justify-content: center; } /* [P] __media */
@@ -4450,6 +4504,74 @@
 .ux-visual { position: relative; aspect-ratio: 5 / 3; width: 100%; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; } /* [S] __visual */
 .ux-visual span { font-family: 'Rethink Sans', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; color: rgba(255,255,255,0.30); } /* [S] __visual-placeholder */
 
+/* ================= STEPS — [S] steps-explainer · light accordion ================= */
+/* The site's "How it works" light flavor (steps-explainer.css / agentic-identity):
+   numbered hairline accordion left — active row expanded, index in kicker blue —
+   and an r24 light-wash media panel right holding the floating r16 product card.
+   The wash lives INSIDE the panel's radius (inset frame, not slide atmosphere):
+   invisible to syncBackdrop, uncroppable at any aspect by construction. */
+.slide-stepsacc .wr-title { margin-bottom: 40px; } /* image-frame rhythm exception */
+.sa-grid { display: grid; grid-template-columns: 1fr 420px; gap: 56px; width: 100%; align-items: stretch; }
+.slide-stepsacc .wr-title { margin-bottom: 40px; } /* media rhythm exception */
+.sa-rows { align-self: center; width: 100%; border-top: 1px solid #EBECEF; }
+.sa-row { display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding: 10px 0 12px; border-bottom: 1px solid #EBECEF; }
+.sa-num { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.2; color: #0054FF; padding-top: 4px; } /* flat: every index kicker-blue */
+
+.sa-name { font-family: 'Rethink Sans', sans-serif; font-size: 19px; font-weight: 500; line-height: 1.25; color: #050505; }
+
+.sa-body { margin-top: 5px; font-family: 'Rethink Sans', sans-serif; font-size: 13.5px; font-weight: 400; line-height: 1.5; color: #4A5065; }
+.sa-panel { position: relative; display: flex; align-items: center; justify-content: center; padding: 40px; border-radius: 28px; border: 1px solid #EBECEF; overflow: hidden;
+  background: #FFFFFF; } /* her pick 2026-08-28: white panel, soft border, generous corners — no blue wash */
+.sa-slot { width: 88%; height: 80%; border: 1.5px dashed #C6C8D2; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; }
+.sa-slot .t { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: #6E758C; }
+.sa-slot .s { font-family: 'Rethink Sans', sans-serif; font-size: 12px; line-height: 1.5; color: #A3A8B8; max-width: 34ch; }
+.sa-card { width: 100%; max-width: 348px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2); padding: 18px; } /* deck theatricality shadow, verbatim; border XOR shadow */
+.sa-card-head { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: #050505; }
+.sa-card-head svg { width: 16px; height: 16px; color: #6E758C; flex-shrink: 0; } /* reproduced site card — mini-UI scale */
+.sa-item { display: flex; align-items: center; gap: 12px; border-radius: 12px; border: 1px solid #EBECEF; background: #F9F9F9; padding: 12px 14px; }
+.sa-item + .sa-item { margin-top: 10px; }
+.sa-item-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #EBECEF; background: #FFFFFF; color: #6E758C; flex-shrink: 0; }
+.sa-item-icon svg { width: 16px; height: 16px; }
+.sa-item-name { flex: 1; font-family: 'Rethink Sans', sans-serif; font-size: 15px; font-weight: 500; color: #050505; }
+.sa-pill { font-family: 'Rethink Sans', sans-serif; font-size: 12px; font-weight: 500; line-height: 1.2; border-radius: 100px; padding: 4px 10px; background: #EBECEF; color: #3A3E4B; } /* status-pill scale, grey tone */
+.sa-item.is-live { background: #E5F0FF; border-color: #CCE1FF; }
+.sa-item.is-live .sa-item-icon { color: #0054FF; border-color: #CCE1FF; }
+.sa-item.is-live .sa-pill { background: #CCE1FF; color: #0048E6; }
+
+/* ================= FULL-BLEED FIELDS — her 2026-08-28 pass (sheets off) ================= */
+.fb-dark { background: #050505; }
+.fb-dark::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(56% 62% at 88% 0%, color-mix(in oklab, #0054FF 14%, transparent), transparent 66%),
+    radial-gradient(50% 62% at 2% 106%, color-mix(in oklab, #0054FF 8%, transparent), transparent 66%); }
+.fb-imp-neg { background-color: color-mix(in oklab, #050505 94%, #E71111); }
+.fb-imp-neg::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(56% 62% at 88% 0%, color-mix(in oklab, #E71111 14%, transparent), transparent 66%),
+    radial-gradient(50% 62% at 2% 106%, color-mix(in oklab, #E71111 8%, transparent), transparent 66%); }
+.fb-imp-pos { background-color: color-mix(in oklab, #050505 94%, #0054FF); }
+.fb-imp-pos::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(56% 62% at 88% 0%, color-mix(in oklab, #0054FF 14%, transparent), transparent 66%),
+    radial-gradient(50% 62% at 2% 106%, color-mix(in oklab, #0054FF 8%, transparent), transparent 66%); }
+.fb-dark .deck-footer, .fb-imp-neg .deck-footer, .fb-imp-pos .deck-footer,
+.fb-dark .slide-progress, .fb-imp-neg .slide-progress, .fb-imp-pos .slide-progress { z-index: 2; }
+
+
+/* phone-frame demo — [solution.css] .sol-hero__ghost (24/50, r42, screen r34) */
+.ph-grid { position: relative; width: 100%; height: 514px; }
+.ph-left { position: absolute; left: 0; top: 0; }
+.ph-wrap { position: absolute; left: 50%; transform: translateX(-50%); top: 0; height: 100%; }
+.ph-frame { position: relative; height: 100%; aspect-ratio: 24 / 50; border-radius: 28px; border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03); padding: 10px; display: flex; }
+.ph-screen { flex: 1; border-radius: 20px; border: 1.5px dashed rgba(255,255,255,0.28);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; }
+.ph-screen .t { font-family: 'Rethink Sans', sans-serif; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.75); }
+.ph-screen .s { font-family: 'Rethink Sans', sans-serif; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.42); }
+.ph-floor { position: absolute; bottom: 0; left: 24px; right: 24px; height: 48px; border-radius: 9999px;
+  background: rgba(0,84,255,0.30); filter: blur(64px); opacity: 0.6; } /* [V] floor glow */
+.slide-phframe .wr-title { margin-bottom: 40px; }
+
 /* ================= DEMOS — [V] ================= */
 /* Media panel INSIDE the sheet — rounded r24 panel (bleed retired by the sheet architecture) */
 .slide-mediapanel .wr-title { margin-bottom: 40px; } /* image-frame rhythm exception */
@@ -4457,19 +4579,19 @@
 .mp-rail { display: flex; flex-direction: column; gap: 30px; }
 .mp-stat { border-top: 1px solid rgba(255,255,255,0.10); padding-top: 16px; }
 .mp-num { font-family: 'Rethink Sans', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; color: #FFFFFF; padding-bottom: 0.1em; margin-bottom: 2px; }
-.mp-lab { font-family: 'Rethink Sans', sans-serif; font-size: 15px; line-height: 1.5; font-weight: 400; color: rgba(255,255,255,0.65); }
+.mp-lab { font-family: 'Rethink Sans', sans-serif; font-size: 15px; line-height: 1.5; font-weight: 400; color: #FFFFFF; }
 .mp-panel { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); padding: 28px;
   display: flex; align-items: center; justify-content: center;
   background:
-    radial-gradient(120% 120% at 20% 0%, color-mix(in oklab, #0054FF 55%, transparent), transparent 70%),
-    color-mix(in oklab, #050505 86%, #0054FF); } /* [solution.css] glyph-fill recipe at panel scale */
+    radial-gradient(120% 120% at 20% 0%, color-mix(in oklab, #0054FF 30%, transparent), transparent 70%),
+    color-mix(in oklab, #050505 90%, #0054FF); } /* softened to the unified field strength */
 .mp-panel .dd-media { width: 100%; max-width: none; }
 
 .dd-panel-web { background: #050505; }
 .dd-panel-web::before { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 62% 46% at 0% 36%, rgba(0,84,255,0.38), transparent 72%); } /* canonical block-28 panel glow */
 .dd-media { position: relative; width: 78%; max-width: 460px; }
-.dd-floor { position: absolute; bottom: -48px; left: 32px; right: 32px; height: 64px; border-radius: 48px; background: rgba(0,84,255,0.30); filter: blur(64px); opacity: 0.6; } /* [V] __floor-glow — blue normalized to #0054FF */
+.dd-floor { position: absolute; bottom: 0; left: 32px; right: 32px; height: 64px; border-radius: 9999px; background: rgba(0,84,255,0.30); filter: blur(64px); opacity: 0.6; } /* [V] __floor-glow — blue normalized to #0054FF */
 .dd-frame { position: relative; aspect-ratio: 16 / 10; border-radius: 24px; background: #050505; overflow: hidden;
   display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.10); } /* [V] __frame + __ring */
 .dd-frame .dd-slot { width: 88%; height: 80%; }
@@ -4478,7 +4600,7 @@
 .slide-fullframe .wr-title { margin-bottom: 40px; }
 .ff-wrap { position: relative; width: 576px; margin: 0 auto; align-self: center; }
 .ff-frame { position: relative; aspect-ratio: 16 / 10; border-radius: 24px; background: rgba(255,255,255,0.03); overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.10); } /* [V] __frame + __ring */
-.ff-floor { position: absolute; bottom: 0; left: 32px; right: 32px; height: 64px; border-radius: 48px; background: rgba(0,84,255,0.30); filter: blur(64px); opacity: 0.6; } /* [V] __floor-glow */
+.ff-floor { position: absolute; bottom: 0; left: 32px; right: 32px; height: 64px; border-radius: 9999px; background: rgba(0,84,255,0.30); filter: blur(64px); opacity: 0.6; } /* [V] __floor-glow */
 .ff-slot { width: 88%; height: 80%; border: 1.5px dashed rgba(255,255,255,0.28); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; }
 .ff-slot .t { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); }
 .ff-slot .s { font-family: 'Rethink Sans', sans-serif; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.42); max-width: 34ch; }
@@ -4490,19 +4612,6 @@
 .tm-name { font-family: 'Rethink Sans', sans-serif; font-size: 16px; font-weight: 600; color: #FFFFFF; }
 .tm-role { font-family: 'Rethink Sans', sans-serif; font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.6); margin-top: 4px; }
 .tm-chip { display: inline-flex; align-items: center; border-radius: 100px; border: 1px solid rgba(255,255,255,0.22); padding: 4px 12px; font-family: 'Rethink Sans', sans-serif; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6); } /* site "Verified customer review" tag */
-
-/* ================= CLOSING · horizon ================= */
-.slide.closing.closing-sheet { background: #FFFFFF; } /* outranks the scaffold's .slide.closing gradient */
-.slide.closing.closing-sheet::after {
-  content: ''; position: absolute; inset: 12px; border-radius: 28px; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(120% 95% at 12% 0%, color-mix(in oklab, #0054FF 80%, transparent), transparent 62%),
-    radial-gradient(110% 100% at 92% 100%, color-mix(in oklab, #0054FF 65%, transparent), transparent 65%),
-    color-mix(in oklab, #050505 86%, #0054FF);
-  border: 1px solid rgba(255,255,255,0.14);
-} /* the sol-hero aurora sheet, CTA-card shape [site-cta.css] */
-.closing-sheet { display: flex; align-items: center; justify-content: center; }
-.closing-sheet .closing-mark svg { height: 60px; width: auto; display: block; fill: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -4514,71 +4623,7 @@
 <div class="stage" id="stage">
 
 <!-- CHROME:BODY:OPEN:END -->
-  <section class="slide slide-cover slide-dark sh-hero cover-horizon active" data-slide="1" data-screen-label="01 Cover · horizon">
-    <div class="cover-wordmark" aria-label="Incode">
-      <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
-    </div>
-    <div class="hero-cover">
-      <div class="sol-id"><span class="sol-glyph"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.5952 10.0602C15.312 10.8004 13.5222 12.5902 12.782 14.8744C12.0417 12.5902 10.252 10.8004 7.96875 10.0602C10.252 9.32 12.0417 7.53022 12.782 5.24699C13.5222 7.53022 15.312 9.32 17.5952 10.0602Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.48624 4.64059C6.6897 4.89882 6.06534 5.52319 5.80709 6.32008C5.54884 5.52319 4.92446 4.89882 4.12793 4.64059C4.92446 4.38233 5.54884 3.75796 5.80709 2.96143C6.06534 3.75796 6.6897 4.38233 7.48624 4.64059Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57731 14.5469C6.39565 14.93 5.4694 15.8562 5.08628 17.0385C4.70316 15.8562 3.77689 14.93 2.59521 14.5469C3.77689 14.1638 4.70316 13.2375 5.08628 12.0558C5.4694 13.2375 6.39565 14.1638 7.57731 14.5469Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sol-name" data-editable="true">AI-Powered Identity Platform</span></div>
-      <h1 class="title-cover display" data-editable="true">
-        <span class="word">Frictionless</span>
-        <span class="word">trust</span>
-        <span class="word">powered</span>
-        <span class="word">by</span>
-        <span class="word">AI</span>
-      </h1>
-      <p class="subtitle-cover" data-editable="true">Incode is the trust layer for every interaction. We verify users, businesses and agents, so you always know who's on the other side.</p>
-      <div class="cover-meta">
-        <div class="cover-meta-item">
-          <span class="cover-meta-label" data-editable="true">Customer</span>
-          <span class="cover-meta-value" data-editable="true">Name or logo</span>
-        </div>
-        <div class="cover-meta-item">
-          <span class="cover-meta-label" data-editable="true">Date</span>
-          <span class="cover-meta-value" data-editable="true">August 2026</span>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide slide-cover slide-dark sh-hero cover-aurora" data-slide="2" data-screen-label="02 Cover · aurora">
-    <div class="cover-wordmark" aria-label="Incode">
-      <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
-    </div>
-    <div class="hero-cover">
-      <div class="sol-id"><span class="sol-glyph"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.5952 10.0602C15.312 10.8004 13.5222 12.5902 12.782 14.8744C12.0417 12.5902 10.252 10.8004 7.96875 10.0602C10.252 9.32 12.0417 7.53022 12.782 5.24699C13.5222 7.53022 15.312 9.32 17.5952 10.0602Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.48624 4.64059C6.6897 4.89882 6.06534 5.52319 5.80709 6.32008C5.54884 5.52319 4.92446 4.89882 4.12793 4.64059C4.92446 4.38233 5.54884 3.75796 5.80709 2.96143C6.06534 3.75796 6.6897 4.38233 7.48624 4.64059Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57731 14.5469C6.39565 14.93 5.4694 15.8562 5.08628 17.0385C4.70316 15.8562 3.77689 14.93 2.59521 14.5469C3.77689 14.1638 4.70316 13.2375 5.08628 12.0558C5.4694 13.2375 6.39565 14.1638 7.57731 14.5469Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sol-name" data-editable="true">AI-Powered Identity Platform</span></div>
-      <h1 class="title-cover display" data-editable="true">
-        <span class="word">Frictionless</span>
-        <span class="word">trust</span>
-        <span class="title-line2">powered by AI</span>
-      </h1>
-      <p class="subtitle-cover" data-editable="true">Incode is the trust layer for every interaction. We verify users, businesses and agents, so you always know who's on the other side.</p>
-      <div class="cover-meta">
-        <div class="cover-meta-item">
-          <span class="cover-meta-label" data-editable="true">Customer</span>
-          <span class="cover-meta-value" data-editable="true">Name or logo</span>
-        </div>
-        <div class="cover-meta-item">
-          <span class="cover-meta-label" data-editable="true">Date</span>
-          <span class="cover-meta-value" data-editable="true">August 2026</span>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide slide-cover slide-dark sh-hero cover-left-hero" data-slide="3" data-screen-label="03 Cover · left hero">
-    <div class="clh-wordmark" aria-label="Incode"><svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg></div>
-    <div class="clh-stack">
-      <div class="sol-id"><span class="sol-glyph"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.5952 10.0602C15.312 10.8004 13.5222 12.5902 12.782 14.8744C12.0417 12.5902 10.252 10.8004 7.96875 10.0602C10.252 9.32 12.0417 7.53022 12.782 5.24699C13.5222 7.53022 15.312 9.32 17.5952 10.0602Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.48624 4.64059C6.6897 4.89882 6.06534 5.52319 5.80709 6.32008C5.54884 5.52319 4.92446 4.89882 4.12793 4.64059C4.92446 4.38233 5.54884 3.75796 5.80709 2.96143C6.06534 3.75796 6.6897 4.38233 7.48624 4.64059Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.57731 14.5469C6.39565 14.93 5.4694 15.8562 5.08628 17.0385C4.70316 15.8562 3.77689 14.93 2.59521 14.5469C3.77689 14.1638 4.70316 13.2375 5.08628 12.0558C5.4694 13.2375 6.39565 14.1638 7.57731 14.5469Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sol-name" data-editable="true">AI-Powered Identity Platform</span></div>
-      <h1 class="clh-title" data-editable="true">Frictionless trust powered by AI</h1>
-      <div class="clh-row">
-        <p class="clh-sub" data-editable="true">Incode is the trust layer for every interaction. We verify users, businesses and agents, so you always know who's on the other side.</p>
-        <div class="clh-meta">
-          <div class="clh-meta-item"><span class="l" data-editable="true">Customer</span><span class="v" data-editable="true">Name or logo</span></div>
-          <div class="clh-meta-item"><span class="l" data-editable="true">Date</span><span class="v" data-editable="true">August 2026</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="slide slide-cover slide-dark sh-hero cover-left-hero cover-lab-left" data-slide="4" data-screen-label="04 Cover · left hero · plain label">
+  <section class="slide slide-cover slide-dark sh-hero cover-left-hero cover-lab-left active" data-slide="1" data-screen-label="01 Cover · left hero · plain label">
     <div class="clab-mark" aria-label="Incode"><svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg></div>
     <div class="clh-stack">
       <span class="clab-label" data-editable="true">AI-Powered Identity Platform</span>
@@ -4592,7 +4637,7 @@
       </div>
     </div>
   </section>
-  <section class="slide slide-cover slide-dark sh-hero cover-lab-center" data-slide="5" data-screen-label="05 Cover · centered · plain label">
+  <section class="slide slide-cover slide-dark sh-hero cover-lab-center" data-slide="2" data-screen-label="02 Cover · centered · plain label">
     <div class="clab-mark" aria-label="Incode">
       <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
     </div>
@@ -4618,7 +4663,7 @@
       </div>
     </div>
   </section>
-  <section class="slide slide-divider slide-dark sh-quiet div-corner" data-slide="6" data-screen-label="06 Divider · corner wash">
+  <section class="slide slide-divider slide-dark sh-quiet div-corner" data-slide="3" data-screen-label="03 Divider · corner wash">
     <div class="slide-progress"></div>
     <div class="divider-inner">
       <div class="divider-num display">01</div>
@@ -4636,15 +4681,12 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-divider slide-dark div-band sh-quiet" data-slide="7" data-screen-label="07 Divider · indexed band">
+  <section class="slide slide-divider slide-dark div-band sh-quiet" data-slide="4" data-screen-label="04 Divider · indexed band">
     <div class="slide-progress"></div>
     <div class="divider-inner">
       <span class="di-label" data-editable="true">How we think about identity</span>
       <div class="di-band-frame">
-        <div class="di-row">
-          <h2 class="di-title display" data-editable="true">We answer three identity questions to establish trust</h2>
-          <span class="di-num">02</span>
-        </div>
+        <h2 class="di-title display" data-editable="true">We answer three identity questions to establish trust</h2>
       </div>
     </div>
     <footer class="deck-footer">
@@ -4658,7 +4700,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-divider slide-dark sh-hero div-field" data-slide="8" data-screen-label="08 Divider · horizon">
+  <section class="slide slide-divider slide-dark sh-hero div-field" data-slide="5" data-screen-label="05 Divider · horizon">
     <div class="slide-progress"></div>
     <div class="divider-inner">
       <div class="divider-num display">03</div>
@@ -4675,7 +4717,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-ledger sh-quiet slide-dark" data-slide="9" data-screen-label="09 Text · numbered ledger">
+  <section class="slide slide-wr wr-dark slide-ledger sh-quiet slide-dark" data-slide="6" data-screen-label="06 Text · numbered ledger">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Use cases</span>
     <h2 class="wr-title display" data-editable="true">The trust layer for every interaction</h2>
@@ -4685,19 +4727,16 @@
         <div class="lg-name" data-editable="true">Users</div>
         <div><div class="lg-body" data-editable="true">Verify and welcome legitimate users while stopping deepfakes, synthetic identities, and AI-generated fraud.</div>
         <div class="lg-tags" data-editable="true">Onboarding &amp; Authentication · KYC &amp; AML Compliance · Age Assurance · Employee and Candidate verification</div></div>
-        <div class="lg-num">01</div>
       </div>
       <div class="lg-row">
         <div class="lg-name" data-editable="true">Businesses</div>
         <div><div class="lg-body" data-editable="true">Screen and verify businesses to build trusted, compliant relationships from day one.</div>
         <div class="lg-tags" data-editable="true">Business Verification (KYB) · UBO verification</div></div>
-        <div class="lg-num">02</div>
       </div>
       <div class="lg-row">
         <div class="lg-name" data-editable="true">AI agents</div>
         <div><div class="lg-body" data-editable="true">Extend trust to agents by verifying their owners and tracing every action.</div>
         <div class="lg-tags" data-editable="true">Agentic Fraud Detection · Agentic Identity (KYA)</div></div>
-        <div class="lg-num">03</div>
       </div>
     </div>
     </div>
@@ -4712,12 +4751,12 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr slide-stmt sh-light slide-bright" data-slide="10" data-screen-label="10 Text · statement fill">
+  <section class="slide slide-wr slide-stmt sh-light slide-bright" data-slide="7" data-screen-label="07 Text · statement fill">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Customer trust</span>
     <div class="wr-content" style="margin-top: 24px;">
       <div class="st-line display" data-editable="true"><span class="sw">Securing</span> <span class="sw">the</span> <span class="sw">largest</span> <span class="sw">organizations</span> <span class="sw">in</span> <span class="sw">the</span> <span class="sw">world</span></div>
-      <div class="st-cats" data-editable="true">Banking · Fintech &amp; Crypto · Consumer platforms · Online gaming &amp; gambling · Social media · Telco</div>
+      <div class="st-cats" data-editable="true">Categories — one line</div>
     </div>
     <footer class="deck-footer">
       <span class="footer-left">
@@ -4730,7 +4769,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-questions sh-quiet slide-dark" data-slide="11" data-screen-label="11 Text · three questions">
+  <section class="slide slide-wr wr-dark slide-questions fb-dark slide-dark" data-slide="8" data-screen-label="08 Text · three questions">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">How we think about identity</span>
     <h2 class="wr-title display" data-editable="true">We answer three identity questions to establish trust</h2>
@@ -4765,7 +4804,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr slide-statbar sh-light slide-bright" data-slide="12" data-screen-label="12 Stats · statbar">
+  <section class="slide slide-wr slide-statbar sh-light slide-bright" data-slide="9" data-screen-label="09 Stats · statbar">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Customer trust</span>
     <h2 class="wr-title display" data-editable="true">Securing the largest organizations in the world</h2>
@@ -4780,6 +4819,7 @@
         <div class="sb-item"><div class="sb-fig" data-editable="true">3 of the top 3</div><div class="sb-cap" data-editable="true">neobanks in the world</div></div>
         <div class="sb-item"><div class="sb-fig" data-editable="true">4 of the top 5</div><div class="sb-cap" data-editable="true">marketplaces in the world</div></div>
       </div>
+      <div class="sb-cats" data-editable="true">Categories — one line</div>
     </div>
     <footer class="deck-footer">
       <span class="footer-left">
@@ -4792,7 +4832,93 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-glass sh-quiet slide-dark" data-slide="13" data-screen-label="13 Cards · glass">
+  <section class="slide slide-wr wr-dark slide-impact fb-imp-neg imp-neg slide-dark" data-slide="10" data-screen-label="10 Stats · impact band · challenge">
+    <div class="slide-progress"></div>
+    <span class="eyebrow" data-editable="true">The challenge</span>
+    <h2 class="wr-title display" data-editable="true">AI agents will soon outnumber humans online</h2>
+    <div class="wr-content">
+      <div class="ib-copy">
+        <p data-editable="true">AI agents log into accounts, move money, open accounts, and fill out forms on surfaces built for people. To your systems, each agent session looks like a human&rsquo;s, so it runs through the same checks.</p>
+        <p data-editable="true">Those checks can&rsquo;t tell whether it&rsquo;s the person or an agent, which verified human authorized it, or what the agent is allowed to do. When something goes wrong, &ldquo;the AI did it&rdquo; is not a defense a regulator or a court will accept.</p>
+      </div>
+      <div class="ib-band">
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">33%</div>
+          <div class="ib-cap" data-editable="true">of enterprise software will embed agentic AI by 2028, up from under 1% in 2024</div>
+          <div class="ib-src" data-editable="true">Gartner, 2024</div>
+        </div>
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">+55%</div>
+          <div class="ib-cap" data-editable="true">year-over-year growth in digital injection attacks</div>
+          <div class="ib-src" data-editable="true">Incode data, 2025&ndash;2026</div>
+        </div>
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">90%</div>
+          <div class="ib-cap" data-editable="true">of fraud professionals say they&rsquo;re seeing more AI-driven attacks over the past two years</div>
+          <div class="ib-src" data-editable="true">Nasdaq Verafin</div>
+        </div>
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">4.5x</div>
+          <div class="ib-cap" data-editable="true">more effective AI-generated phishing vs. human-written (54% vs 12% click-through)</div>
+          <div class="ib-src" data-editable="true">Microsoft</div>
+        </div>
+      </div>
+    </div>
+    <footer class="deck-footer">
+      <span class="footer-left">
+        <span class="footer-wordmark" aria-label="Incode">
+          <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
+        </span>
+        <span class="footer-sep">|</span>
+        <span>Power a world of trust</span>
+      </span>
+      <span class="footer-center">Incode Confidential</span>
+    </footer>
+  </section>
+  <section class="slide slide-wr wr-dark slide-impact fb-imp-pos imp-pos slide-dark" data-slide="11" data-screen-label="11 Stats · impact band · solution">
+    <div class="slide-progress"></div>
+    <span class="eyebrow" data-editable="true">The solution</span>
+    <h2 class="wr-title display" data-editable="true">The trust layer for every interaction</h2>
+    <div class="wr-content">
+      <div class="ib-copy">
+        <p data-editable="true">We verify users, businesses and agents, so you always know who&rsquo;s on the other side.</p>
+        <p data-editable="true">35+ fully automated models, built entirely in-house, learn from every new fraud vector in real time. Direct integrations with government systems of record deliver a definitive result.</p>
+      </div>
+      <div class="ib-band">
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">7.1B+</div>
+          <div class="ib-cap" data-editable="true">trust checks run across the Incode platform</div>
+          <div class="ib-src" data-editable="true">Incode data</div>
+        </div>
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">99.6%</div>
+          <div class="ib-cap" data-editable="true">accuracy in NIST&rsquo;s Face Recognition Technology Evaluation, 1:N testing</div>
+          <div class="ib-src" data-editable="true">NIST FRTE</div>
+        </div>
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">90%</div>
+          <div class="ib-cap" data-editable="true">of users verified on the first attempt</div>
+          <div class="ib-src" data-editable="true">Incode data</div>
+        </div>
+        <div class="ib-cell">
+          <div class="ib-fig" data-editable="true">2x</div>
+          <div class="ib-cap" data-editable="true">faster than the next best solution</div>
+          <div class="ib-src" data-editable="true">Incode data</div>
+        </div>
+      </div>
+    </div>
+    <footer class="deck-footer">
+      <span class="footer-left">
+        <span class="footer-wordmark" aria-label="Incode">
+          <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
+        </span>
+        <span class="footer-sep">|</span>
+        <span>Power a world of trust</span>
+      </span>
+      <span class="footer-center">Incode Confidential</span>
+    </footer>
+  </section>
+  <section class="slide slide-wr wr-dark slide-glass fb-dark slide-dark" data-slide="12" data-screen-label="12 Cards · glass">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Why Incode</span>
     <h2 class="wr-title display" data-editable="true">What sets Incode apart</h2>
@@ -4831,7 +4957,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr slide-benefits sh-light slide-bright" data-slide="14" data-screen-label="14 Cards · benefits">
+  <section class="slide slide-wr slide-benefits sh-light slide-bright" data-slide="13" data-screen-label="13 Cards · benefits">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Use cases</span>
     <h2 class="wr-title display" data-editable="true">The trust layer for every interaction</h2>
@@ -4868,41 +4994,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-trustcards sh-quiet slide-dark" data-slide="15" data-screen-label="15 Cards · trust scale">
-    <div class="slide-progress"></div>
-    <span class="eyebrow" data-editable="true">Customer trust</span>
-    <h2 class="wr-title display" data-editable="true">Securing the largest organizations in the world</h2>
-    <div class="wr-content">
-      <div class="ts-grid">
-        <div class="ts-card">
-          <div class="ts-meta"><span class="ts-icon">logo</span><span class="ts-name" data-editable="true">Banking</span></div>
-          <span class="ts-slotnote">Background — real customer scene</span>
-          <div class="ts-foot"><div class="ts-stat" data-editable="true">8 of the top 10</div><div class="ts-body" data-editable="true">banks in the United States</div></div>
-        </div>
-        <div class="ts-card">
-          <div class="ts-meta"><span class="ts-icon">logo</span><span class="ts-name" data-editable="true">Telco</span></div>
-          <span class="ts-slotnote">Background — real customer scene</span>
-          <div class="ts-foot"><div class="ts-stat" data-editable="true">8 of the top 9</div><div class="ts-body" data-editable="true">telcos in the United States</div></div>
-        </div>
-        <div class="ts-card">
-          <div class="ts-meta"><span class="ts-icon">logo</span><span class="ts-name" data-editable="true">Marketplaces</span></div>
-          <span class="ts-slotnote">Background — real customer scene</span>
-          <div class="ts-foot"><div class="ts-stat" data-editable="true">4 of the top 5</div><div class="ts-body" data-editable="true">marketplaces in the world</div></div>
-        </div>
-      </div>
-    </div>
-    <footer class="deck-footer">
-      <span class="footer-left">
-        <span class="footer-wordmark" aria-label="Incode">
-          <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
-        </span>
-        <span class="footer-sep">|</span>
-        <span>Power a world of trust</span>
-      </span>
-      <span class="footer-center">Incode Confidential</span>
-    </footer>
-  </section>
-  <section class="slide slide-wr slide-prodshow sh-light slide-bright" data-slide="16" data-screen-label="16 Products · showcase">
+  <section class="slide slide-wr slide-prodshow sh-light slide-bright" data-slide="14" data-screen-label="14 Products · showcase">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Featured products</span>
     <h2 class="wr-title display" data-editable="true">The products behind the platform</h2>
@@ -4932,6 +5024,18 @@
             </ul>
           </div>
         </div>
+        <div class="pw-card">
+          <div class="pw-media"><span>Media — real product capture</span></div>
+          <div class="pw-content">
+            <div class="pw-title" data-editable="true">On-device age estimation</div>
+            <div class="pw-lede" data-editable="true">Private age checks that run entirely on the device: nothing leaves it.</div>
+            <ul class="pw-points">
+              <li><span class="pw-dot"></span><span data-editable="true">Models run on the device</span></li>
+              <li><span class="pw-dot"></span><span data-editable="true">Zero biometric data transmitted</span></li>
+              <li><span class="pw-dot"></span><span data-editable="true">Server-level precision</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
     <footer class="deck-footer">
@@ -4945,29 +5049,47 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-prodtrio sh-quiet slide-dark" data-slide="17" data-screen-label="17 Products · featured trio">
+  <section class="slide slide-wr slide-stepsacc fb-light slide-bright" data-slide="15" data-screen-label="15 Steps · flat rows">
     <div class="slide-progress"></div>
-    <span class="eyebrow" data-editable="true">Featured products</span>
-    <h2 class="wr-title display" data-editable="true">The products behind the platform</h2>
+    <span class="eyebrow" data-editable="true">How it works</span>
+    <h2 class="wr-title display" data-editable="true">From verified human to verified agent</h2>
     <div class="wr-content">
-      <div class="pt-grid">
-        <div class="pt-col">
-          <span class="pt-chip" data-editable="true">Personhood</span>
-          <div class="pt-name" data-editable="true">Deepsight</div>
-          <div class="pt-line" data-editable="true">Multi-layer defense against deepfakes and synthetic IDs.</div>
-          <ul class="pt-points"><li data-editable="true">Deepfake detection</li><li data-editable="true">Injection attack defense</li><li data-editable="true">Document liveness</li></ul>
+      <div class="sa-grid">
+        <div class="sa-rows">
+          <div class="sa-row">
+            <span class="sa-num">01</span>
+            <div>
+              <span class="sa-name" data-editable="true">Detect agent activity</span>
+              <div class="sa-body" data-editable="true">Incode recognizes and classifies agent activity on human-facing surfaces and agent-to-agent surfaces such as MCP and A2A.</div>
+            </div>
+          </div>
+          <div class="sa-row">
+            <span class="sa-num">02</span>
+            <div>
+              <span class="sa-name" data-editable="true">Verify the human owner</span>
+              <div class="sa-body" data-editable="true">Deepsight confirms the human behind the agent is real; GovMatch&trade; confirms it&rsquo;s the right person against government systems of record.</div>
+            </div>
+          </div>
+          <div class="sa-row">
+            <span class="sa-num">03</span>
+            <div>
+              <span class="sa-name" data-editable="true">Tokenize permission</span>
+              <div class="sa-body" data-editable="true">Incode binds the verified owner&rsquo;s identity and approved actions into a credential the agent carries.</div>
+            </div>
+          </div>
+          <div class="sa-row">
+            <span class="sa-num">04</span>
+            <div>
+              <span class="sa-name" data-editable="true">Monitor trust</span>
+              <div class="sa-body" data-editable="true">Incode&rsquo;s collective intelligence links each agent to its human owner and watches for abuse or intent drift.</div>
+            </div>
+          </div>
         </div>
-        <div class="pt-col">
-          <span class="pt-chip" data-editable="true">Government trust</span>
-          <div class="pt-name" data-editable="true">GovFaceMatch</div>
-          <div class="pt-line" data-editable="true">Match biometrics against government systems of record.</div>
-          <ul class="pt-points"><li data-editable="true">DMV face match</li><li data-editable="true">Government records</li><li data-editable="true">Strongest identity proof</li></ul>
-        </div>
-        <div class="pt-col">
-          <span class="pt-chip" data-editable="true">Age assurance</span>
-          <div class="pt-name" data-editable="true">On-device age estimation</div>
-          <div class="pt-line" data-editable="true">Private age checks that run entirely on the device: nothing leaves it.</div>
-          <ul class="pt-points"><li data-editable="true">Models run on the device</li><li data-editable="true">Zero biometric data transmitted</li><li data-editable="true">Server-level precision</li></ul>
+        <div class="sa-panel">
+          <div class="sa-slot">
+            <span class="t">Image — real product capture</span>
+            <span class="s">Real screenshot or screen recording only</span>
+          </div>
         </div>
       </div>
     </div>
@@ -4982,42 +5104,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-uctsplit sh-quiet slide-dark" data-slide="18" data-screen-label="18 Steps · explainer split">
-    <div class="slide-progress"></div>
-    <span class="eyebrow" data-editable="true">Use cases</span>
-    <h2 class="wr-title display" data-editable="true">The trust layer for every interaction</h2>
-    <div class="wr-content">
-      <div class="ux-grid">
-        <div class="ux-list">
-          <div class="ux-step is-active">
-            <span class="ux-step-title" data-editable="true">Users</span>
-            <div class="ux-step-body" data-editable="true">Verify and welcome legitimate users while stopping deepfakes, synthetic identities, and AI-generated fraud.</div>
-            <div class="ux-step-tags" data-editable="true">Onboarding &amp; Authentication · KYC &amp; AML Compliance · Age Assurance</div>
-          </div>
-          <div class="ux-step">
-            <span class="ux-step-title" data-editable="true">Businesses</span>
-            <div class="ux-step-body" data-editable="true">Screen and verify businesses to build trusted, compliant relationships from day one.</div>
-          </div>
-          <div class="ux-step">
-            <span class="ux-step-title" data-editable="true">AI agents</span>
-            <div class="ux-step-body" data-editable="true">Extend trust to agents by verifying their owners and tracing every action.</div>
-          </div>
-        </div>
-        <div class="ux-visual"><span>Visual — real product capture per step</span></div>
-      </div>
-    </div>
-    <footer class="deck-footer">
-      <span class="footer-left">
-        <span class="footer-wordmark" aria-label="Incode">
-          <svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg>
-        </span>
-        <span class="footer-sep">|</span>
-        <span>Power a world of trust</span>
-      </span>
-      <span class="footer-center">Incode Confidential</span>
-    </footer>
-  </section>
-  <section class="slide slide-wr wr-dark slide-mediapanel sh-quiet slide-dark" data-slide="19" data-screen-label="19 Demo · media panel">
+  <section class="slide slide-wr wr-dark slide-mediapanel fb-dark slide-dark" data-slide="16" data-screen-label="16 Demo · media panel">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Platform</span>
     <h2 class="wr-title display" data-editable="true">Incode Platform</h2>
@@ -5052,7 +5139,7 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-fullframe sh-quiet slide-dark" data-slide="20" data-screen-label="20 Demo · full frame">
+  <section class="slide slide-wr wr-dark slide-fullframe fb-dark slide-dark" data-slide="17" data-screen-label="17 Demo · full frame">
     <div class="slide-progress"></div>
     <span class="eyebrow" data-editable="true">Platform</span>
     <h2 class="wr-title display" data-editable="true">See it in action</h2>
@@ -5078,18 +5165,22 @@
       <span class="footer-center">Incode Confidential</span>
     </footer>
   </section>
-  <section class="slide slide-wr wr-dark slide-testi sh-quiet slide-dark" data-slide="21" data-screen-label="21 Quote · testimonial">
+  <section class="slide slide-wr wr-dark slide-phframe fb-dark slide-dark" data-slide="18" data-screen-label="18 Demo · phone frame">
     <div class="slide-progress"></div>
-    <span class="eyebrow" data-editable="true">What our customers say</span>
     <div class="wr-content">
-      <div class="tm-card">
-        <p class="tm-quote" data-editable="true">“Six months of rigorous testing proved Incode indispensable for our stringent security and compliance benchmarks.”</p>
-        <div class="tm-attr">
-          <div>
-            <div class="tm-name" data-editable="true">Miguel Lavalle</div>
-            <div class="tm-role" data-editable="true">Head of Account Opening, Citi</div>
+      <div class="ph-grid">
+        <div class="ph-left">
+          <span class="eyebrow" data-editable="true">Platform</span>
+          <h2 class="wr-title display" data-editable="true">See it in action</h2>
+        </div>
+        <div class="ph-wrap">
+          <div class="ph-floor"></div>
+          <div class="ph-frame">
+            <div class="ph-screen">
+              <span class="t">Demo — mobile capture</span>
+              <span class="s">Real screen recording only</span>
+            </div>
           </div>
-          <span class="tm-chip" data-editable="true">Verified customer review</span>
         </div>
       </div>
     </div>
@@ -5103,9 +5194,6 @@
       </span>
       <span class="footer-center">Incode Confidential</span>
     </footer>
-  </section>
-  <section class="slide closing slide-dark closing-sheet" data-slide="22" data-screen-label="22 Closing · horizon">
-    <div class="closing-mark" aria-label="Incode"><svg viewBox="0 0 189 47" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.1437 12.6047C71.627 12.6047 74.9449 13.2514 78.0865 14.5339L78.351 14.6435V21.5161L77.7668 21.275C74.5922 19.9377 71.7042 19.2801 69.1027 19.2801C65.862 19.2801 63.47 20.0802 61.9047 21.6586C60.3394 23.237 59.5458 25.78 59.5458 29.3095C59.5458 33.0144 60.3174 35.6889 61.8496 37.355C63.3708 39.0101 65.8399 39.8431 69.2901 39.8431C72.112 39.8431 74.9449 39.1636 77.8109 37.7934L78.4172 37.5084V44.392L78.1636 44.5016C75.0662 45.8827 71.7483 46.5623 68.2099 46.5623C63.8448 46.5623 60.1521 45.3676 57.1648 42.9671L56.7239 42.5944L56.3822 42.2875C53.5162 39.613 52.0942 35.4368 52.0942 29.8028C52.0942 23.7851 53.6044 19.4006 56.6467 16.6713C59.667 13.9639 63.5141 12.6047 68.1437 12.6047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.7047 13.4934L7.77084 45.9274H0.187012V13.4934H7.7047Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M31.7465 12.6064C36.288 12.6064 39.661 13.56 41.8656 15.5002C44.0812 17.4512 45.1835 20.4546 45.1835 24.4883V45.9283H37.6769V25.3761C37.6769 21.189 35.351 19.1393 30.534 19.1393C28.5167 19.1393 26.5877 19.4242 24.7248 19.9942L24.0304 20.2244V45.9283H16.5127V16.0592L16.7442 15.9386C18.6842 14.9521 21.0321 14.1519 23.7989 13.5272L24.7138 13.3299C27.1499 12.8366 29.4868 12.5955 31.7355 12.5955"/><path fill-rule="evenodd" clip-rule="evenodd" d="M111.146 16.9566C108.478 14.0081 104.51 12.5393 99.274 12.5393C88.8683 12.5393 83.6104 18.2829 83.6104 29.6168C83.6104 34.9658 84.8119 39.1201 87.2369 42.0576L87.5566 42.4303C90.2021 45.4008 94.1373 46.8805 99.3402 46.8805C104.543 46.8805 108.269 45.3789 111.025 42.3755C113.769 39.3831 115.136 35.1192 115.136 29.6168C115.136 24.1143 113.813 19.8942 111.157 16.9566M99.274 40.4025C96.397 40.4025 94.3357 39.4927 93.046 37.6951C91.7233 35.8536 91.0619 33.1682 91.0619 29.6168C91.0619 26.0653 91.7123 23.3908 92.9909 21.5932C94.2365 19.8394 96.3199 18.9516 99.2851 18.9516C102.25 18.9516 104.312 19.8175 105.623 21.5384C106.957 23.2922 107.629 25.9777 107.629 29.6168C107.629 36.873 104.863 40.4025 99.2851 40.4025"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.189 0V14.0741C142.12 13.6137 140.952 13.252 139.662 12.9889C138.141 12.693 136.785 12.5395 135.606 12.5395C130.579 12.5395 126.754 14.0193 124.175 16.9898C121.606 19.9493 120.328 24.0268 120.328 29.2333C120.328 35.7223 121.827 40.2931 124.847 42.9457C127.856 45.5654 131.681 46.8808 136.311 46.8808C138.593 46.8808 140.808 46.6067 142.958 46.0477C145.129 45.4887 146.948 44.6009 148.392 43.3951C149.88 42.1565 150.641 40.611 150.641 38.8024V0H143.189ZM143.189 38.1557V38.2872C143.101 38.7695 142.561 39.2189 141.47 39.5916C140.191 40.041 138.593 40.2602 136.686 40.2602C133.423 40.2602 131.185 39.3176 129.918 37.4323C128.617 35.5031 127.956 32.8067 127.956 29.343C127.956 22.4265 130.788 19.0614 136.553 19.0614C137.7 19.0614 138.879 19.2149 140.103 19.5218C141.04 19.752 141.911 20.0698 142.715 20.4754L143.189 20.7275V38.1557Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M187.478 30.384C187.423 24.9144 186.265 20.6177 184.005 17.4937C181.614 14.1944 177.855 12.5393 172.773 12.5393C167.956 12.5393 164.197 14.03 161.53 17.0115C158.873 19.9929 157.55 24.2568 157.55 29.7921C157.55 35.3275 158.95 39.416 161.761 42.3974C164.572 45.3789 168.441 46.8696 173.346 46.8696C177.689 46.8696 181.525 46.1461 184.887 44.6774L185.141 44.5677V37.3772L184.513 37.728C183.179 38.4734 181.647 39.0872 179.905 39.5585C178.174 40.0408 176.345 40.271 174.427 40.271C171.516 40.271 169.312 39.4927 167.769 37.9582C166.292 36.4894 165.421 34.3629 165.167 31.5459H187.489V30.384H187.478ZM165.31 25.7694L165.399 25.2761C165.818 23.0401 166.545 21.4397 167.592 20.4752C168.772 19.3681 170.425 18.82 172.575 18.82C174.845 18.82 176.532 19.401 177.678 20.5629C178.681 21.5822 179.365 23.1497 179.718 25.2761L179.795 25.7804H165.322L165.31 25.7694Z"/><path d="M7.95861 2.21411H0V9.06482H7.95861V2.21411Z"/></svg></div>
   </section>
 <!-- CHROME:BODY:CLOSE:BEGIN — stage wrapper close + nav dots + fullscreen btn + all scripts; inserted after scaffolded slides (extracted verbatim by tools/scaffold.py) -->
 
